@@ -101,8 +101,16 @@ if not api_key:
         st.write("Connects smallholders directly with verified wholesale buyers, eliminating middlemen[cite: 1].")
     st.stop()
 
-# Initialize official Google GenAI client
-client = genai.Client(api_key=api_key)
+# Reuse the SDK client between Streamlit reruns for this user's key.
+@st.cache_resource(show_spinner=False)
+def get_genai_client(key):
+    return genai.Client(api_key=key)
+
+try:
+    client = get_genai_client(api_key)
+except Exception:
+    st.sidebar.error("Gemini could not be initialized. Check your API key and try again.")
+    st.stop()
 
 # Main Application Tabs
 tab1, tab2, tab3, tab4 = st.tabs([
