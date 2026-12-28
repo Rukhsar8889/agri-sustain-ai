@@ -133,13 +133,20 @@ with tab1:
         growth_stage = st.selectbox("Growth Stage", ["Seedling", "Vegetative", "Flowering", "Fruiting/Maturity"])
 
     with col_form:
+        image = None
         if uploaded_file is not None:
-            image = Image.open(uploaded_file)
-            st.image(image, caption=f"Sample: {crop_name} ({growth_stage})", use_container_width=True)
+            try:
+                image = Image.open(uploaded_file)
+                image.load()
+                image = image.convert("RGB")
+                st.image(image, caption=f"Sample: {crop_name} ({growth_stage})", use_container_width=True)
+            except (UnidentifiedImageError, OSError, ValueError):
+                image = None
+                st.error("That image could not be opened. Upload a valid JPG or PNG file.")
         else:
             st.info("Awaiting image upload for diagnostic analysis...")
 
-    if uploaded_file is not None:
+    if uploaded_file is not None and image is not None:
         if st.button("🚀 Run Diagnostic Scan", type="primary", use_container_width=True):
             with st.spinner("Dr. Agro analyzing cellular damage and disease vectors..."):
                 try:
