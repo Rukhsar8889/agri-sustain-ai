@@ -95,10 +95,10 @@ if not api_key:
         st.write("Instant AI-powered diagnoses and localized treatment plans from leaf photos.")
     with c2:
         st.markdown("#### 🌤️ Weather Risk Copilot")
-        st.write("Proactive analysis of frost, flood, or pest risks based on regional weather shifts[cite: 1].")
+        st.write("Proactive analysis of frost, flood, or pest risks based on regional weather shifts.")
     with c3:
         st.markdown("#### ⚖️ Fair-Market Price Optimizer")
-        st.write("Connects smallholders directly with verified wholesale buyers, eliminating middlemen[cite: 1].")
+        st.write("Connects smallholders directly with verified wholesale buyers, eliminating middlemen.")
     st.stop()
 
 # Reuse the SDK client between Streamlit reruns for this user's key.
@@ -123,7 +123,7 @@ tab1, tab2, tab3, tab4 = st.tabs([
 # --- TAB 1: VISION CROP DOCTOR ---
 with tab1:
     st.header("Vision-Based Crop Doctor")
-    st.write("Upload a photo of your crop to run instant computer vision pathology and receive customized treatment actions[cite: 1].")
+    st.write("Upload a photo of your crop to run instant computer vision pathology and receive customized treatment actions.")
     
     col_img, col_form = st.columns([1, 1], gap="large")
     
@@ -174,7 +174,7 @@ with tab1:
 # --- TAB 2: WEATHER RISK COPILOT ---
 with tab2:
     st.header("Hyper-Local Weather Risk Copilot")
-    st.write("Evaluate regional climate stress, humidity factors, and secondary pest multiplication risks[cite: 1].")
+    st.write("Assess regional climate risks using the conditions you enter. No live weather feed is connected.")
 
     col_w1, col_w2 = st.columns(2, gap="large")
     with col_w1:
@@ -210,7 +210,7 @@ with tab2:
 # --- TAB 3: FAIR-MARKET PRICE OPTIMIZER ---
 with tab3:
     st.header("Fair-Market Price Optimizer & Trade Agent")
-    st.write("Consult the negotiation agent to analyze live commodity pricing benchmarks and structure direct wholesale buyer contracts[cite: 1].")
+    st.write("Get AI-assisted pricing and wholesale negotiation guidance. Add current local mandi quotes for useful comparisons; no live market feed or buyer directory is connected.")
 
     col_m1, col_m2, col_m3 = st.columns(3)
     with col_m1:
@@ -224,7 +224,7 @@ with tab3:
         st.session_state.trade_chat = client.chats.create(
             model="gemini-2.5-flash",
             config={
-                "system_instruction": "You are TradeMaster, an elite agricultural supply chain economist and fair-market negotiation agent. Your mission is to protect smallholder farmers from exploitative intermediaries by offering benchmark pricing guidance, direct wholesale buyer strategies, and contract templates[cite: 1]."
+                "system_instruction": "You are TradeMaster, an agricultural supply-chain negotiation assistant. Give practical pricing guidance, buyer outreach strategies, and contract templates. Clearly label price estimates as unverified unless the user provides current market quotes. Never claim that you checked live prices or verified a buyer."
             }
         )
     if "trade_chat_messages" not in st.session_state:
@@ -259,9 +259,9 @@ with tab4:
     st.header("Hackathon Master Pitch Blueprint")
     st.markdown("""
     ### 🏆 Value Proposition & Impact
-    * **Problem Solved:** Overcomes crop loss from delayed identification, volatile weather, and predatory middleman pricing[cite: 1].
+    * **Problem Solved:** Overcomes crop loss from delayed identification, volatile weather, and predatory middleman pricing.
     * **Technology Foundation:** Built using Streamlit, Python, and multimodal Google Gemini 2.5 Flash for lightning-fast image and text processing.
-    * **Scalability:** Highly scalable architecture designed to support rural farming communities across regional agricultural sectors[cite: 1].
+    * **Scalability:** Highly scalable architecture designed to support rural farming communities across regional agricultural sectors.
     * **SDG Alignment:** 
         * **SDG 1:** No Poverty (Securing fair incomes for smallholders).
         * **SDG 2:** Zero Hunger (Protecting crop yields and food security).
