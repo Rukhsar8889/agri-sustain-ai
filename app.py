@@ -19,16 +19,14 @@ st.markdown("""
     .stTabs [data-baseweb="tab-list"] {
         gap: 12px;
         background-color: #f1f5f9;
-        padding: 8px;
-padding: 10px 18px;
+        padding: 10px 14px;
         border-radius: 12px;
     }
     .stTabs [data-baseweb="tab"] {
         background-color: #ffffff;
         border-radius: 8px;
-        padding: 10px 20px;
+        padding: 12px 16px;
         font-weight: 600;
-padding: 15px 28px;
         color: #334155;
         border: 1px solid #e2e8f0;
         box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -37,7 +35,6 @@ padding: 15px 28px;
         background-color: #16a34a !important;
         color: white !important;
         border-color: #16a34a !important;
-padding: 15px 28px;
     }
     .agent-card {
         background-color: #ffffff;
@@ -46,6 +43,7 @@ padding: 15px 28px;
         border-left: 6px solid #16a34a;
         box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07);
         margin-bottom: 20px;
+        overflow-wrap: anywhere;
         border-top: 1px solid #f1f5f9;
         border-right: 1px solid #f1f5f9;
         border-bottom: 1px solid #f1f5f9;
@@ -55,14 +53,10 @@ padding: 15px 28px;
         padding: 30px;
         border-radius: 16px;
         color: white;
+        overflow-wrap: anywhere;
         margin-bottom: 25px;
         box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
     }
-.st-emotion-cache-1wacqe4 p{
-    padding: 15px 28px;
-    border-radius: 30px;
-}
-
 
     </style>
 """, unsafe_allow_html=True)
@@ -82,13 +76,13 @@ st.markdown("""
 api_key = None
 try:
     if "GEMINI_API_KEY" in st.secrets:
-        api_key = st.secrets["GEMINI_API_KEY"]
+        api_key = str(st.secrets["GEMINI_API_KEY"]).strip()
 except Exception:
     pass
 
 st.sidebar.header("🛠️ System Configuration")
 if not api_key:
-    api_key = st.sidebar.text_input("Enter Google Gemini API Key", type="password")
+    api_key = st.sidebar.text_input("Enter Google Gemini API Key", type="password").strip()
 
 if not api_key:
     st.sidebar.warning("⚠️ Please provide a Gemini API key to activate the ecosystem.")
