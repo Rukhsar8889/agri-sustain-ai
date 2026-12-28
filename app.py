@@ -163,7 +163,11 @@ with tab1:
                             <h3>📋 Pathology & Treatment Report</h3>
                         </div>
                     """, unsafe_allow_html=True)
-                    st.markdown(response.text)
+                    diagnosis = (response.text or "").strip()
+                    if diagnosis:
+                        st.markdown(diagnosis)
+                    else:
+                        st.warning("The model returned an empty diagnosis. Please try again.")
                 except Exception as e:
                     st.error(f"Diagnosis failed: {e}")
 
@@ -195,7 +199,11 @@ with tab2:
                         <h3>📊 Regional Climate & Risk Report</h3>
                     </div>
                 """, unsafe_allow_html=True)
-                st.markdown(weather_response.text)
+                weather_report = (weather_response.text or "").strip()
+                if weather_report:
+                    st.markdown(weather_report)
+                else:
+                    st.warning("The model returned an empty assessment. Please try again.")
             except Exception as e:
                 st.error(f"Weather analysis failed: {e}")
 
@@ -212,13 +220,14 @@ with tab3:
     with col_m3:
         farmer_location = st.text_input("Farmer Location / Mandi Hub", "Multan Regional Market")
 
-    if "trade_chat_messages" not in st.session_state:
+    if "trade_chat" not in st.session_state:
         st.session_state.trade_chat = client.chats.create(
             model="gemini-2.5-flash",
             config={
                 "system_instruction": "You are TradeMaster, an elite agricultural supply chain economist and fair-market negotiation agent. Your mission is to protect smallholder farmers from exploitative intermediaries by offering benchmark pricing guidance, direct wholesale buyer strategies, and contract templates[cite: 1]."
             }
         )
+    if "trade_chat_messages" not in st.session_state:
         st.session_state.trade_chat_messages = []
 
     st.markdown("---")
@@ -236,9 +245,12 @@ with tab3:
                 try:
                     context_query = f"Commodity: {commodity}, Yield: {yield_amount} units, Location: {farmer_location}. User Question: {user_prompt}"
                     chat_res = st.session_state.trade_chat.send_message(context_query)
-                    reply = chat_res.text
-                    st.markdown(reply)
-                    st.session_state.trade_chat_messages.append({"role": "assistant", "content": reply})
+                    reply = (chat_res.text or "").strip()
+                    if reply:
+                        st.markdown(reply)
+                        st.session_state.trade_chat_messages.append({"role": "assistant", "content": reply})
+                    else:
+                        st.warning("The model returned an empty reply. Please try again.")
                 except Exception as e:
                     st.error(f"Negotiation agent error: {e}")
 
