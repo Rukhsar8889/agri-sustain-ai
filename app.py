@@ -1,7 +1,7 @@
 # app.py
 import streamlit as st
 from google import genai
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 
 # Page Configuration for High-End Hackathon UI
 st.set_page_config(
@@ -98,7 +98,7 @@ if not api_key:
     c1, c2, c3 = st.columns(3)
     with c1:
         st.markdown("#### 🔬 Vision-Based Crop Doctor")
-        st.write("Instant AI-powered diagnoses and localized treatment plans from leaf photos[cite: 1].")
+        st.write("Instant AI-powered diagnoses and localized treatment plans from leaf photos.")
     with c2:
         st.markdown("#### 🌤️ Weather Risk Copilot")
         st.write("Proactive analysis of frost, flood, or pest risks based on regional weather shifts[cite: 1].")
